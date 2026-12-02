@@ -91,7 +91,7 @@ main { max-width: 1052px; margin: 0 auto; }
 .opt__label { font-weight: 600; width: 112px; flex: none; }
 .opt__value { flex: 1; }
 .opt__value small { font-size: 12px; }
-.opt__toggle { width: 15px; height: 15px; background: url(assets/icons/frame-circle.png) center / 100% 100% no-repeat; display: grid; place-items: center; margin-right: 32px; flex: none; }
+.opt__toggle { width: 15px; height: 15px; background: url(assets/icons/frame-circle.png) center / 100% 100% no-repeat; display: grid; place-items: center; margin-right: calc(var(--toggle-x) - 7.5px); flex: none; }
 .opt__toggle::before { content: ''; width: 7px; height: 7px; background: var(--navy); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; transition: transform .2s; }
 .opt.is-open .opt__toggle::before { transform: rotate(180deg); }
 .opt__body { display: none; padding: 6px 0 14px; }
@@ -104,8 +104,9 @@ main { max-width: 1052px; margin: 0 auto; }
 .scroller__inner { display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding-right: 30px; }
 .scroller__inner::-webkit-scrollbar { display: none; }
 /* Pfeile im Kreis (#F4F3F1); der rechte sitzt senkrecht unter dem Auf/Zu-Pfeil der Kategorie.
-   --toggle-x = Abstand rechter Rand → Mitte des Auf/Zu-Pfeils (32px Abstand + 7,5px halbe Breite) */
-.config { --toggle-x: 39.5px; --arrow: 24px; }
+   --toggle-x = Abstand rechter Rand → gemeinsame Mittelachse aller Pfeile; 12px = halber Kreis,
+   so schließt der Kreis bündig mit der Preisbox ab */
+.config { --toggle-x: 12px; --arrow: 24px; }
 .scroller__more, .scroller__less { position: absolute; top: 0; bottom: 0; z-index: 1; display: flex; align-items: center; }
 .scroller__more { right: 0; width: calc(var(--toggle-x) + var(--arrow) / 2 + 20px); justify-content: flex-end; background: linear-gradient(to right, rgba(255,255,255,0), #fff 45%); }
 .scroller__less { left: 0; width: calc(var(--arrow) + 20px); background: linear-gradient(to left, rgba(255,255,255,0), #fff 45%); }
@@ -178,7 +179,7 @@ main { max-width: 1052px; margin: 0 auto; }
 
 .shipping { margin-top: 10px; }
 .shipping__head { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 11px; text-align: left; }
-.shipping__plus { margin-left: auto; margin-right: 30px; width: 15px; height: 15px; background: url(assets/figma/icon-plus.svg) center / contain no-repeat; transition: transform .2s; }
+.shipping__plus { margin-left: auto; margin-right: calc(var(--toggle-x) - 7.5px); width: 15px; height: 15px; background: url(assets/figma/icon-plus.svg) center / contain no-repeat; transition: transform .2s; }
 .shipping__head[aria-expanded="true"] .shipping__plus { transform: rotate(45deg); }
 .shipping__body { padding: 4px 0 0 45px; font-size: 11px; }
 .shipping__body p { margin: 4px 0; }
@@ -276,15 +277,12 @@ main { max-width: 1052px; margin: 0 auto; }
   .config__kicker { margin-bottom: 8px; }
   .config__title { font-size: 24px; margin-bottom: 14px; }
   .opt__label { width: 112px; }
-  .opt__toggle { margin-right: 0; }
-  .config { --toggle-x: 7.5px; }
   .card { width: 104px; height: 89px; gap: 6px; padding-bottom: 8px; }
   .card__media img { max-height: 48px; max-width: 56px; }
   .card__media .format-img { --k: .2; }
   .cards--fit .card__media img { max-height: 38px; }
   .card--paper { width: 89px; height: 156px; }
   .pricebox { margin: 14px -20px 0; border-radius: 0; padding: 13px 20px 14px; }
-  .shipping__plus { margin-right: 0; }
   .recs { padding: 50px 20px 40px; }
   .recs__title { max-width: 300px; margin: 0 auto; }
   .recs__bar { order: 2; justify-content: center; margin: 32px 0 0; }
