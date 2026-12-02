@@ -244,6 +244,29 @@
   $('#nextBtn').addEventListener('click', () => goTo(current + 1));
   markActive(0);
 
+  // Mobil: Bild klebt oben und schrumpft bis MIN_H, bis der Produktbereich (inkl. CTA) vorbei ist
+  const MIN_H = 220;
+  const mobile = window.matchMedia('(max-width: 820px)');
+  const gallery = $('.gallery'), stage = $('#stage'), view = $('#view');
+  function shrink() {
+    if (!mobile.matches) {
+      gallery.style.top = view.style.top = view.style.height = track.style.height = track.style.transform = '';
+      return;
+    }
+    const H = stage.offsetHeight;
+    gallery.style.top = `${MIN_H - H}px`;
+    const d = Math.min(Math.max(-gallery.getBoundingClientRect().top, 0), H - MIN_H);
+    view.style.top = `${d}px`;
+    view.style.height = `${H - d}px`;
+    track.style.height = `${H}px`;
+    track.style.transform = `scale(${(H - d) / H})`;
+  }
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; shrink(); }); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  shrink();
+
   /* ---------- Lightbox ---------- */
   let lbIndex = 0;
   function showLb(i) {

@@ -36,7 +36,7 @@ a { color: inherit; }
 .icon--filter  { --m: url(assets/figma/icon-filter.svg); width: 15px; height: 12px; background: #fff; }
 
 /* ---------- Header ---------- */
-.site-header { position: relative; overflow: hidden; border-bottom: 1px solid #eee; }
+.site-header { position: relative; overflow: hidden; }
 .site-header__desktop { width: 100%; max-width: 1440px; margin: 0 auto; }
 .site-header__banner { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1903px; max-width: none; height: 44px; }
 .site-header__mobile { display: none; }
@@ -60,6 +60,7 @@ main { max-width: 1052px; margin: 0 auto; }
 .thumb.is-active::before { opacity: 1; }
 
 .gallery__stage { position: relative; height: 609px; border-radius: 5px; overflow: hidden; background: #f7f7f7; }
+.gallery__view { position: absolute; inset: 0; overflow: hidden; }
 .gallery__track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gallery__track::-webkit-scrollbar { display: none; }
 .gallery__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; cursor: zoom-in; }
@@ -255,7 +256,9 @@ main { max-width: 1052px; margin: 0 auto; }
   main { padding: 0; }
   .breadcrumb { margin: 2px 20px 8px; }
   .product { display: block; }
-  .gallery { display: block; position: static; }
+  /* Bild bleibt beim Scrollen durch den Konfigurator oben stehen und wird kleiner (Werte setzt app.js) */
+  .gallery { display: block; position: sticky; z-index: 5; }
+  .gallery__track { transform-origin: top center; }
   .gallery__thumbs { display: none; }
   .gallery__stage { height: auto; aspect-ratio: 390 / 484; border-radius: 0; }
   .slider-arrow { display: block; }
