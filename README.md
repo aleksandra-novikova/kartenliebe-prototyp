@@ -30,11 +30,12 @@ Danach http://localhost:8000 öffnen. Alternativ geht GitHub Pages.
 | Layout, Farben, Schriften, Icons, Options-Bilder, Header | Figma (`assets/figma/`) |
 | Produktfotos | vom Team geliefert (`assets/photos/`) |
 | Formate, Aufhängungen, Papiere, Grundpreise, Startmonate, Liste der 114 Designs | kartenliebe.de, Stand 02.12.2026 (`data-product.js`, `data-designs.js`) |
+| Papier-Aufpreise (Gmund +5,00 €, Hahnemühle +4,00 €, Öko +3,50 €) | Screenshot der Kartenliebe-Auswahlliste vom Team |
 
 ### Annahmen (in `data-product.js` mit „ANNAHME“ markiert)
 
-- **Veredelung:** +6,00 € (laut Figma, A4) bzw. +7,00 € (laut Seite, A3 quer). Umgesetzt als 7 € für A3 und 30×30, sonst 6 €.
-- **Papier-Aufpreise:** Für Gmund und Hahnemühle unbekannt, daher 0 €.
+- **Veredelung:** Bestätigt sind +6,00 € für A4 hoch und +7,00 € für A3 quer (laut Seite). Für die übrigen Formate gilt 7 € bei A3 und 30×30, sonst 6 €.
+- **Öko-Papier:** Im Figma-Design gibt es kein Bild dafür, die Karte zeigt eine neutrale Fläche.
 - **Mengenrabatt:** Figma zeigt „Ab 4 Stück: 25,15 €“ bei 25,95 €. Umgesetzt als 0,80 € weniger pro Stück ab 4 Stück.
 - **Holzfuß (Tischkalender):** gleicher Aufpreis wie Holzblock, 6,00 €.
 - **Design-Bilder:** Nur Colorful Life, Golden Brush und Momente haben Bilder aus Figma; alle anderen Designs zeigen einen Platzhalter mit Namen.

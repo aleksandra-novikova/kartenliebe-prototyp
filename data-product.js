@@ -38,18 +38,20 @@ window.PRODUCT = {
     '265-120': { label: '26,5 × 12 cm', short: '26,5×12', w: 265, h: 120 },
   },
 
-  // Aufpreis Papier: ANNAHME 0 € (Foto- und Feinst-Papier sind laut Seite/Figma ohne Aufpreis, die anderen unbekannt)
+  // Aufpreise Papier laut Kartenliebe-Auswahlliste (Screenshot vom Team)
+  // Öko-Papier hat im Figma-Design kein Bild → neutrale Fläche
   papers: [
     { id: 'standard-fotopapier', label: 'Foto-Papier seidenmatt', lines: ['Foto-Papier', 'seidenmatt'], img: 'assets/figma/papier-foto.png', refinable: true, surcharge: 0 },
     { id: 'feinstpapier-weiss', label: 'Feinst-Papier matt weiß', lines: ['Feinst-Papier', 'matt weiß'], img: 'assets/figma/papier-feinst.png', refinable: true, surcharge: 0 },
-    { id: 'gmund-papier', label: 'Gmund Papier', lines: ['Gmund Papier', ''], img: 'assets/figma/papier-gmund.png', refinable: true, surcharge: 0 },
-    { id: 'hahnemuehle-papier', label: 'Hahnemühle Papier', lines: ['Hahnemühle', 'Papier'], img: 'assets/figma/papier-hahnemuehle.png', refinable: false, surcharge: 0 },
+    { id: 'gmund-papier', label: 'Gmund Papier', lines: ['Gmund Papier', ''], img: 'assets/figma/papier-gmund.png', refinable: true, surcharge: 5 },
+    { id: 'hahnemuehle-papier', label: 'Hahnemühle Papier', lines: ['Hahnemühle', 'Papier'], img: 'assets/figma/papier-hahnemuehle.png', refinable: false, surcharge: 4 },
+    { id: 'oeko-papier', label: 'Öko Papier', lines: ['Öko Papier', ''], refinable: true, surcharge: 3.5 },
   ],
   // Tischkalender mit Holzfuß gibt es laut Seite nicht auf Gmund Papier
   papersExcluded: { holzfuss: ['gmund-papier'] },
 
-  // Aufpreis Veredelung: Figma zeigt +6,00 € (A4), die Seite +7,00 € (A3 quer).
-  // ANNAHME: 7 € für A3 und 30×30, sonst 6 €.
+  // Aufpreis Veredelung: +6,00 € bei A4 hoch (vom Team bestätigt), +7,00 € bei A3 quer (laut Seite).
+  // ANNAHME für die übrigen Formate: 7 € für A3 und 30×30, sonst 6 €.
   refinements: [
     { id: '', label: 'Ohne Veredelung' },
     { id: 'gold', label: 'Gold', css: 'linear-gradient(-45deg, #f9e19f 5%, #9b7e40 49%, #f9e19f 94%)', border: 'transparent' },

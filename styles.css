@@ -116,6 +116,7 @@ main { max-width: 1052px; margin: 0 auto; }
 .card--paper { width: 89px; height: 156px; padding: 0 0 8px; justify-content: flex-start; gap: 6px; overflow: hidden; }
 .card--paper > img { width: 89px; height: 89px; object-fit: cover; border-radius: 5px 5px 0 0; }
 .card--paper .card__label { line-height: 1.2; }
+.paper-ph { flex: none; width: 89px; height: 89px; border-radius: 5px 5px 0 0; background: #e6e3de; }
 .veredelbar { width: 64px; height: 16px; margin: 2px auto 0; }
 
 .swatches { display: flex; gap: 20px; padding: 3px; }

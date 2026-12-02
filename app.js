@@ -68,7 +68,7 @@
     const values = {
       type: typeOf().label,
       format: fmt.label,
-      paper: paperOf().label,
+      paper: paperOf().label + surcharge(paperOf().surcharge),
       refinement: refinement.id ? refinement.label + surcharge(P.refinementSurcharge(state.format)) : 'Ohne',
       mounting: mount.label + surcharge(mount.surcharge),
       start: monthLabel(state.start),
@@ -90,7 +90,7 @@
       cls: 'card--paper',
       active: p.id === state.paper,
       disabled: !allowed.includes(p.id),
-      media: `<img src="${p.img}" alt="">`,
+      media: p.img ? `<img src="${p.img}" alt="">` : '<span class="paper-ph"></span>',
       label: `${p.lines[0]}<br>${p.lines[1] || '&nbsp;'}${p.refinable ? '<img class="veredelbar" src="assets/figma/veredelbar.svg" alt="veredelbar">' : ''}`,
     }, () => set('paper', p.id))));
 
