@@ -91,7 +91,7 @@
       cls: 'card--paper',
       active: p.id === state.paper,
       disabled: !allowed.includes(p.id),
-      media: p.img ? `<img src="${p.img}" alt="">` : '<span class="paper-ph"></span>',
+      media: `<img src="${p.img}" alt="">`,
       label: `${p.lines[0]}<br>${p.lines[1] || '&nbsp;'}${p.refinable ? '<img class="veredelbar" src="assets/figma/veredelbar.svg" alt="veredelbar">' : ''}`,
     }, () => set('paper', p.id))));
 

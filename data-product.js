@@ -49,13 +49,13 @@ window.PRODUCT = {
   },
 
   // Aufpreise Papier laut Kartenliebe-Auswahlliste (Screenshot vom Team)
-  // Öko-Papier hat im Figma-Design kein Bild → neutrale Fläche
+  // Bild Öko-Papier vom Team geliefert
   papers: [
     { id: 'standard-fotopapier', label: 'Foto-Papier seidenmatt', lines: ['Foto-Papier', 'seidenmatt'], img: 'assets/figma/papier-foto.png', refinable: true, surcharge: 0 },
     { id: 'feinstpapier-weiss', label: 'Feinst-Papier matt weiß', lines: ['Feinst-Papier', 'matt weiß'], img: 'assets/figma/papier-feinst.png', refinable: true, surcharge: 0 },
     { id: 'gmund-papier', label: 'Gmund Papier', lines: ['Gmund Papier', ''], img: 'assets/figma/papier-gmund.png', refinable: true, surcharge: 5 },
     { id: 'hahnemuehle-papier', label: 'Hahnemühle Papier', lines: ['Hahnemühle', 'Papier'], img: 'assets/figma/papier-hahnemuehle.png', refinable: false, surcharge: 4 },
-    { id: 'oeko-papier', label: 'Öko Papier', lines: ['Öko Papier', ''], refinable: true, surcharge: 3.5 },
+    { id: 'oeko-papier', label: 'Öko Papier', lines: ['Öko Papier', ''], img: 'assets/photos/papier-oeko.png', refinable: true, surcharge: 3.5 },
   ],
   // Tischkalender mit Holzfuß gibt es laut Seite nicht auf Gmund Papier
   papersExcluded: { holzfuss: ['gmund-papier'] },
