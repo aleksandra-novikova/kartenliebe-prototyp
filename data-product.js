@@ -90,7 +90,8 @@ window.PRODUCT = {
   bulk: { from: 4, discount: 0.80 },
 
   photos: [
-    { src: 'assets/photos/01-ansicht.webp', alt: 'Wandkalender Our Journey: Titelblatt 2027 und Januarblatt' },
+    // fast quadratisch → ganz zeigen statt beschneiden; Hintergrund #f7f7f7 = Bildfläche
+    { src: 'assets/photos/01-ansicht.webp', alt: 'Wandkalender Our Journey: Titelblatt 2027 und Januarblatt', fit: 'contain' },
     { src: 'assets/photos/02-april-juli.webp', alt: 'Wandkalender Our Journey: Blätter April und Juli' },
     { src: 'assets/photos/03-detail.webp', alt: 'Detailansicht mit Goldveredelung' },
     { src: 'assets/photos/04-wand.webp', alt: 'Wandkalender an der Wand' },

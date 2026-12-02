@@ -52,7 +52,7 @@ main { max-width: 1052px; margin: 0 auto; }
 .gallery { display: grid; grid-template-columns: 105px 491px; gap: 5px; }
 .gallery__thumbs { display: flex; flex-direction: column; gap: 16px; }
 .thumb { position: relative; width: 105px; height: 140px; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; background: #f7f7f7; }
 .thumb::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: rgba(255,255,255,.37); transition: opacity .2s; }
 .thumb.is-active::after, .thumb:hover::after { opacity: 0; }
 /* Handgezeichneter Rahmen um das gewählte Bild */
