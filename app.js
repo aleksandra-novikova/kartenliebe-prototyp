@@ -47,7 +47,7 @@
   }
 
   function formatMedia(f) {
-    if (f.img) return `<span class="card__media"><img src="${f.img}" alt=""></span>`;
+    if (f.img) return `<span class="card__media"><img class="format-img" src="${f.img}" alt="" style="--iw:${f.imgW}"></span>`;
     const scale = 52 / Math.max(f.w, f.h);
     return `<span class="card__media"><span class="format-box" style="width:${Math.round(f.w * scale)}px;height:${Math.round(f.h * scale)}px">${f.short}</span></span>`;
   }

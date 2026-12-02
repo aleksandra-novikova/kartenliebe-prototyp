@@ -115,6 +115,8 @@ main { max-width: 1052px; margin: 0 auto; }
 .card__media img { max-height: 62px; max-width: 70px; object-fit: contain; }
 .card__label { line-height: 1; text-align: center; }
 .card__label small { display: block; font-size: 10px; margin-top: 3px; }
+/* Format-Icons im Figma-Maßstab (A4 hoch = 37 px breit), damit A3 größer wirkt als A4 */
+.card__media .format-img { --k: .25; width: calc(var(--iw) * var(--k) * 1px); max-width: none; max-height: none; }
 .format-box { border: 1.2px solid var(--navy); border-radius: 2px; display: grid; place-items: center; font-size: 9px; }
 
 .card--paper { width: 89px; height: 156px; padding: 0 0 8px; justify-content: flex-start; gap: 6px; overflow: hidden; }
@@ -256,6 +258,7 @@ main { max-width: 1052px; margin: 0 auto; }
   .opt__toggle { margin-right: 0; }
   .card { width: 104px; height: 89px; gap: 6px; padding-bottom: 8px; }
   .card__media img { max-height: 48px; max-width: 56px; }
+  .card__media .format-img { --k: .2; }
   .card--paper { width: 89px; height: 156px; }
   .pricebox { margin: 14px -20px 0; border-radius: 0; padding: 13px 20px 14px; }
   .shipping__plus { margin-right: 0; }

@@ -32,14 +32,14 @@ window.PRODUCT = {
     kuechenkalender: { '130-300': 18.95, '150-400': 19.95 },
   },
 
-  // w/h in mm; img nur dort, wo Figma ein Icon liefert
+  // w/h in mm; img = Icon vom Team, imgW = Breite der Icon-Datei in px (bestimmt die Anzeigegröße)
   formats: {
-    'a4-hoch': { label: 'A4 hoch', short: 'A4', w: 210, h: 297, img: 'assets/figma/format-a4-hoch.png' },
-    'a4-quer': { label: 'A4 quer', short: 'A4', w: 297, h: 210, img: 'assets/figma/format-a4-quer.png' },
-    'a3-hoch': { label: 'A3 hoch', short: 'A3', w: 288, h: 407, img: 'assets/figma/format-a3-hoch.png' },
-    'a3-quer': { label: 'A3 quer', short: 'A3', w: 407, h: 288 },
-    '200-200': { label: '20 × 20 cm', short: '20×20', w: 200, h: 200 },
-    '300-300': { label: '30 × 30 cm', short: '30×30', w: 288, h: 288 },
+    'a4-hoch': { label: 'A4 hoch', short: 'A4', w: 210, h: 297, img: 'assets/icons/format-a4-hoch.png', imgW: 148 },
+    'a4-quer': { label: 'A4 quer', short: 'A4', w: 297, h: 210, img: 'assets/icons/format-a4-quer.png', imgW: 196 },
+    'a3-hoch': { label: 'A3 hoch', short: 'A3', w: 288, h: 407, img: 'assets/icons/format-a3-hoch.png', imgW: 196 },
+    'a3-quer': { label: 'A3 quer', short: 'A3', w: 407, h: 288, img: 'assets/icons/format-a3-quer.png', imgW: 243 },
+    '200-200': { label: '20 × 20 cm', short: '20×20', w: 200, h: 200, img: 'assets/icons/format-20x20.png', imgW: 220 },
+    '300-300': { label: '30 × 30 cm', short: '30×30', w: 288, h: 288, img: 'assets/icons/format-30x30.png', imgW: 256 },
     'a6-hoch': { label: 'A6 hoch', short: 'A6', w: 105, h: 148 },
     'a6-quer': { label: 'A6 quer', short: 'A6', w: 148, h: 105 },
     'a5-quer': { label: 'A5 quer', short: 'A5', w: 210, h: 148 },
