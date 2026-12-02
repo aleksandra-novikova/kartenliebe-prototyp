@@ -283,6 +283,11 @@ main { max-width: 1052px; margin: 0 auto; }
   .cards--fit .card__media img { max-height: 38px; }
   .card--paper { width: 89px; height: 156px; }
   .pricebox { margin: 14px -20px 0; border-radius: 0; padding: 13px 20px 14px; }
+  /* Menge: größere Tippflächen; 16px Schrift verhindert den Auto-Zoom von iOS */
+  .stepper { width: 108px; height: 36px; margin-right: 0; border-radius: 4px; }
+  .stepper button { width: 36px; }
+  .stepper button img { width: 11px; }
+  .stepper input { width: 36px; font-size: 16px; }
   .recs { padding: 50px 20px 40px; }
   .recs__title { max-width: 300px; margin: 0 auto; }
   .recs__bar { order: 2; justify-content: center; margin: 32px 0 0; }
