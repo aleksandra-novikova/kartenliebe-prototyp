@@ -208,15 +208,14 @@
   P.photos.forEach((p, i) => {
     const slide = document.createElement('div');
     slide.className = 'gallery__slide';
-    const fit = p.fit ? ` style="object-fit:${p.fit}"` : '';
-    slide.innerHTML = `<img src="${p.src}" alt="${p.alt}"${fit}>`;
+    slide.innerHTML = `<img src="${p.src}" alt="${p.alt}">`;
     slide.addEventListener('click', () => openLightbox(i));
     track.append(slide);
 
     const th = document.createElement('button');
     th.className = 'thumb';
     th.setAttribute('aria-label', `Bild ${i + 1} anzeigen`);
-    th.innerHTML = `<img src="${p.src}" alt=""${fit}>`;
+    th.innerHTML = `<img src="${p.src}" alt="">`;
     th.addEventListener('click', () => goTo(i));
     $('#thumbs').append(th);
 
