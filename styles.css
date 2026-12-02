@@ -119,6 +119,12 @@ main { max-width: 1052px; margin: 0 auto; }
 .card__media .format-img { --k: .25; width: calc(var(--iw) * var(--k) * 1px); max-width: none; max-height: none; }
 .format-box { border: 1.2px solid var(--navy); border-radius: 2px; display: grid; place-items: center; font-size: 9px; }
 
+/* Aufhängung: nur 3 Optionen → ohne Scroller, Namen auf einer Linie, Aufpreis darunter */
+.cards--fit { display: flex; gap: 10px; }
+.cards--fit .card { flex: 1 1 0; min-width: 0; width: auto; max-width: 126px; }
+.cards--fit .card__label { min-height: 25px; }
+.cards--fit .card__media img { max-height: 44px; }
+
 .card--paper { width: 89px; height: 156px; padding: 0 0 8px; justify-content: flex-start; gap: 6px; overflow: hidden; }
 .card--paper > img { width: 89px; height: 89px; object-fit: cover; border-radius: 5px 5px 0 0; }
 .card--paper .card__label { line-height: 1.2; }.veredelbar { width: 64px; height: 16px; margin: 2px auto 0; }
@@ -257,6 +263,7 @@ main { max-width: 1052px; margin: 0 auto; }
   .card { width: 104px; height: 89px; gap: 6px; padding-bottom: 8px; }
   .card__media img { max-height: 48px; max-width: 56px; }
   .card__media .format-img { --k: .2; }
+  .cards--fit .card__media img { max-height: 38px; }
   .card--paper { width: 89px; height: 156px; }
   .pricebox { margin: 14px -20px 0; border-radius: 0; padding: 13px 20px 14px; }
   .shipping__plus { margin-right: 0; }
