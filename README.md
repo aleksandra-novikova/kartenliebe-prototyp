@@ -29,7 +29,7 @@ Danach http://localhost:8000 öffnen. Alternativ geht GitHub Pages.
 |---|---|
 | Layout, Farben, Schriften, Icons, Options-Bilder, Header | Figma (`assets/figma/`) |
 | Produktfotos, Bild Öko-Papier | vom Team geliefert (`assets/photos/`) |
-| Icons Kalendertyp und Format | vom Team geliefert (`assets/icons/`) |
+| Icons Kalendertyp und Format, handgezeichnete Auswahlrahmen | vom Team geliefert (`assets/icons/`) |
 | Formate, Aufhängungen, Papiere, Grundpreise, Startmonate, Liste der 114 Designs | kartenliebe.de, Stand 02.12.2026 (`data-product.js`, `data-designs.js`) |
 | Papier-Aufpreise (Gmund +5,00 €, Hahnemühle +4,00 €, Öko +3,50 €) | Screenshot der Kartenliebe-Auswahlliste vom Team |
 
