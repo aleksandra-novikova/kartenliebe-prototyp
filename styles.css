@@ -103,11 +103,18 @@ main { max-width: 1052px; margin: 0 auto; }
 .scroller { position: relative; }
 .scroller__inner { display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding-right: 30px; }
 .scroller__inner::-webkit-scrollbar { display: none; }
-.scroller__more { position: absolute; top: 0; right: 0; bottom: 0; width: 47px; background: linear-gradient(to right, rgba(255,255,255,0), #fff 97%); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
-.scroller__more::before { content: ''; width: 10px; height: 10px; background: var(--navy-70); transform: rotate(-90deg); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; }
+/* Pfeile im Kreis (#F4F3F1); der rechte sitzt senkrecht unter dem Auf/Zu-Pfeil der Kategorie.
+   --toggle-x = Abstand rechter Rand → Mitte des Auf/Zu-Pfeils (32px Abstand + 7,5px halbe Breite) */
+.config { --toggle-x: 39.5px; --arrow: 24px; }
+.scroller__more, .scroller__less { position: absolute; top: 0; bottom: 0; z-index: 1; display: flex; align-items: center; }
+.scroller__more { right: 0; width: calc(var(--toggle-x) + var(--arrow) / 2 + 20px); justify-content: flex-end; background: linear-gradient(to right, rgba(255,255,255,0), #fff 45%); }
+.scroller__less { left: 0; width: calc(var(--arrow) + 20px); background: linear-gradient(to left, rgba(255,255,255,0), #fff 45%); }
+.scroller__more::before, .scroller__less::before { content: ''; width: var(--arrow); height: var(--arrow); border-radius: 50%; background: var(--sand); }
+.scroller__more::after, .scroller__less::after { content: ''; position: absolute; width: 10px; height: 10px; background: var(--navy-70); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; }
+.scroller__more::before { margin-right: calc(var(--toggle-x) - var(--arrow) / 2); }
+.scroller__more::after { right: calc(var(--toggle-x) - 5px); transform: rotate(-90deg); }
+.scroller__less::after { left: calc(var(--arrow) / 2 - 5px); transform: rotate(90deg); }
 .scroller.at-end .scroller__more { display: none; }
-.scroller__less { position: absolute; top: 0; left: 0; bottom: 0; z-index: 1; width: 47px; background: linear-gradient(to left, rgba(255,255,255,0), #fff 97%); display: flex; align-items: center; padding-left: 6px; }
-.scroller__less::before { content: ''; width: 10px; height: 10px; background: var(--navy-70); transform: rotate(90deg); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; }
 .scroller.at-start .scroller__less { display: none; }
 
 .card { position: relative; flex: none; width: 126px; height: 102px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 8px 4px 12px; font-size: 12px; }
@@ -270,6 +277,7 @@ main { max-width: 1052px; margin: 0 auto; }
   .config__title { font-size: 24px; margin-bottom: 14px; }
   .opt__label { width: 112px; }
   .opt__toggle { margin-right: 0; }
+  .config { --toggle-x: 7.5px; }
   .card { width: 104px; height: 89px; gap: 6px; padding-bottom: 8px; }
   .card__media img { max-height: 48px; max-width: 56px; }
   .card__media .format-img { --k: .2; }
