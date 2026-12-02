@@ -69,7 +69,8 @@
       type: typeOf().label,
       format: fmt.label,
       paper: paperOf().label + surcharge(paperOf().surcharge),
-      refinement: refinement.id ? refinement.label + surcharge(P.refinementSurcharge(state.format)) : 'Ohne',
+      refinement: !paperOf().refinable ? 'Für dieses Papier nicht möglich'
+        : refinement.id ? refinement.label + surcharge(P.refinementSurcharge(state.format)) : 'Ohne',
       mounting: mount.label + surcharge(mount.surcharge),
       start: monthLabel(state.start),
     };
@@ -94,13 +95,17 @@
       label: `${p.lines[0]}<br>${p.lines[1] || '&nbsp;'}${p.refinable ? '<img class="veredelbar" src="assets/figma/veredelbar.svg" alt="veredelbar">' : ''}`,
     }, () => set('paper', p.id))));
 
+    // Ohne veredelbares Papier ist die ganze Zeile inaktiv und zugeklappt
     const refinable = paperOf().refinable;
-    $('#refineNote').hidden = refinable;
+    const refOpt = document.querySelector('[data-opt="refinement"]');
+    const refHead = refOpt.querySelector('.opt__head');
+    refOpt.classList.toggle('is-disabled', !refinable);
+    refHead.disabled = !refinable;
+    if (!refinable) { refOpt.classList.remove('is-open'); refHead.setAttribute('aria-expanded', 'false'); }
     $('#swatches').replaceChildren(...P.refinements.map((r) => {
       const b = document.createElement('button');
       b.className = 'swatch' + (r.id ? '' : ' swatch--none') + (r.id === state.refinement ? ' is-active' : '');
       if (r.css) { b.style.background = r.css; b.style.borderColor = r.border; }
-      b.disabled = !refinable && r.id !== '';
       b.title = r.id ? `${r.label} (+ ${eur(P.refinementSurcharge(state.format))})` : r.label;
       b.setAttribute('aria-label', b.title);
       b.setAttribute('aria-pressed', String(r.id === state.refinement));

@@ -93,7 +93,8 @@ main { max-width: 1052px; margin: 0 auto; }
 .opt.is-open .opt__toggle::before { transform: rotate(180deg); }
 .opt__body { display: none; padding: 6px 0 14px; }
 .opt.is-open .opt__body { display: block; }
-.opt__note { font-size: 12px; color: var(--grey-text); margin: 8px 0 0; }
+.opt.is-disabled .opt__head { opacity: .4; cursor: not-allowed; }
+.opt.is-disabled .opt__value { font-size: 12px; }
 
 /* horizontaler Scroller mit Verlauf + Pfeil wie im Design */
 .scroller { position: relative; }
@@ -123,7 +124,6 @@ main { max-width: 1052px; margin: 0 auto; }
 .swatch { position: relative; width: 28px; height: 28px; border-radius: 50%; border: .2px solid transparent; }
 .swatch::after { content: ''; position: absolute; inset: -4px; border: 1px solid transparent; border-radius: 50%; }
 .swatch.is-active::after { border-color: var(--navy); }
-.swatch:disabled { opacity: .3; cursor: not-allowed; }
 .swatch--none { background: #fff; border: .3px solid #575757; overflow: hidden; }
 .swatch--none::before { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: .5px; background: #575757; transform: translate(-50%, -50%) rotate(133deg); }
 
