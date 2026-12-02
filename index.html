@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Journey – Wandkalender | Kartenliebe Prototyp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <img class="site-header__desktop" src="assets/figma/header-desktop.png" alt="Kartenliebe – Navigation">
+    <img class="site-header__banner" src="assets/figma/banner-desktop.png" alt="Jetzt rechtzeitig Karten, Kalender &amp; Geschenke bestellen! Garantierte Lieferung vor dem Fest!">
+    <img class="site-header__mobile" src="assets/figma/header-mobile.png" alt="Kartenliebe – Navigation">
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Brotkrumen">
+      Startseite /&nbsp; Fotokalender /&nbsp; Wandkalender &nbsp;/ &nbsp;<strong>Our Journey</strong>
+    </nav>
+
+    <section class="product">
+      <!-- Galerie -->
+      <div class="gallery">
+        <div class="gallery__thumbs" id="thumbs"></div>
+        <div class="gallery__stage">
+          <div class="gallery__track" id="track"></div>
+          <div class="gallery__actions">
+            <button class="round-btn" id="wishBtn" aria-pressed="false" aria-label="Zum Merkzettel hinzufügen"><span class="icon icon--heart"></span></button>
+            <button class="round-btn" id="shareBtn" aria-label="Produkt teilen"><span class="icon icon--share"></span></button>
+          </div>
+          <button class="slider-arrow slider-arrow--prev" id="prevBtn" aria-label="Vorheriges Bild"></button>
+          <button class="slider-arrow slider-arrow--next" id="nextBtn" aria-label="Nächstes Bild"></button>
+          <div class="gallery__dots" id="dots"></div>
+          <a class="pill-btn" href="#empfehlungen"><span class="icon icon--similar"></span>ähnliche Designs</a>
+        </div>
+      </div>
+
+      <!-- Konfigurator -->
+      <div class="config">
+        <p class="config__kicker">Wandkalender</p>
+        <h1 class="config__title">Our Journey</h1>
+
+        <div class="opt" data-opt="type">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Kalendertyp:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="scroller"><div class="scroller__inner cards" id="typeCards"></div><button class="scroller__more" aria-label="Weitere Optionen"></button></div></div>
+        </div>
+
+        <div class="opt" data-opt="format">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Format:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="scroller"><div class="scroller__inner cards" id="formatCards"></div><button class="scroller__more" aria-label="Weitere Optionen"></button></div></div>
+        </div>
+
+        <div class="opt" data-opt="paper">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Papier:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="scroller"><div class="scroller__inner cards" id="paperCards"></div><button class="scroller__more" aria-label="Weitere Optionen"></button></div></div>
+        </div>
+
+        <div class="opt" data-opt="refinement">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Veredelung:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="swatches" id="swatches"></div><p class="opt__note" id="refineNote" hidden>Für dieses Papier ist keine Veredelung möglich.</p></div>
+        </div>
+
+        <div class="opt" data-opt="mounting">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Aufhängung:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="scroller"><div class="scroller__inner cards" id="mountCards"></div><button class="scroller__more" aria-label="Weitere Optionen"></button></div></div>
+        </div>
+
+        <div class="opt" data-opt="start">
+          <button class="opt__head" aria-expanded="false"><span class="opt__label">Startmonat:</span><span class="opt__value"></span><span class="opt__toggle"></span></button>
+          <div class="opt__body"><div class="scroller"><div class="scroller__inner pills" id="monthPills"></div><button class="scroller__more" aria-label="Weitere Monate"></button></div></div>
+        </div>
+
+        <div class="pricebox">
+          <div class="pricebox__row">
+            <span class="pricebox__label">Menge:</span>
+            <div class="stepper">
+              <button id="qtyMinus" aria-label="Weniger"><img src="assets/figma/minus.png" alt=""></button>
+              <input id="qty" type="number" min="1" max="999" value="2" aria-label="Menge">
+              <button id="qtyPlus" aria-label="Mehr"><img src="assets/figma/plus.png" alt=""></button>
+            </div>
+          </div>
+          <p class="pricebox__small pricebox__bulk" id="bulkText"></p>
+          <hr>
+          <div class="pricebox__row">
+            <span class="pricebox__label">Gesamtpreis:</span>
+            <span class="pricebox__total" id="total"></span>
+          </div>
+          <p class="pricebox__small">Alle Preise inkl. MwSt., <a href="https://www.kartenliebe.de/service/versand-lieferung" target="_blank" rel="noopener">zzgl. Versand</a></p>
+          <div class="pricebox__xmas">
+            <img src="assets/figma/tannenbaum.png" alt="">
+            <p><strong class="serif">Rechtzeitig vor dem Fest</strong><br>Bestellen Sie jetzt und erhalten Sie ihn am <b>Do., 3. Dezember</b></p>
+          </div>
+        </div>
+
+        <button class="cta" id="ctaBtn">Jetzt gestalten</button>
+
+        <p class="rating"><span class="icon icon--stars" role="img" aria-label="4,5 von 5 Sternen"></span> 10k+ Hervorragende Kundenbewertungen</p>
+
+        <div class="shipping">
+          <button class="shipping__head" aria-expanded="false" id="shipBtn">
+            <span class="icon icon--truck"></span>Informationen zum Versand<span class="shipping__plus"></span>
+          </button>
+          <div class="shipping__body" hidden>
+            <p>Standard: Versand vsl. am <b>Mo., 7.12.2026</b></p>
+            <p>Express: Garantierte Lieferung am <b>Fr., 4.12.2026</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empfehlungen -->
+    <section class="recs" id="empfehlungen">
+      <h2 class="recs__title">Das könnte Ihnen auch gefallen</h2>
+      <p class="recs__sub">Produktionszeit 2 Werktage <span class="recs__sep">|</span> <br class="m-only">Auch als Express innerhalb 24h</p>
+
+      <div class="recs__bar">
+        <button class="filter-btn" id="filterBtn"><span class="icon icon--filter"></span>Filter <span class="filter-btn__count" id="filterCount">2</span></button>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="recs__grid" id="grid"></div>
+      <p class="recs__empty" id="emptyText" hidden>Keine Designs für diese Filter.</p>
+
+      <div class="recs__more">
+        <p id="countText"></p>
+        <div class="progress"><span id="progress"></span></div>
+        <button class="dark-btn" id="moreBtn">Mehr Designs anzeigen</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Filter-Panel -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer__head">
+        <h2 id="drawerTitle">Filter</h2>
+        <button class="close-x" data-close aria-label="Filter schließen"></button>
+      </div>
+      <div class="drawer__content">
+        <h3>Kalendertyp</h3>
+        <div class="fchips" id="fType"></div>
+        <h3>Format</h3>
+        <div class="fchips" id="fFormat"></div>
+        <h3>Sortieren nach</h3>
+        <div class="fradios" id="fSort"></div>
+      </div>
+      <div class="drawer__foot">
+        <button class="outline-btn" id="resetBtn">Zurücksetzen</button>
+        <button class="dark-btn" id="applyBtn"></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="close-x close-x--lg" id="lbClose" aria-label="Schließen"></button>
+    <button class="slider-arrow slider-arrow--prev" id="lbPrev" aria-label="Vorheriges Bild"></button>
+    <img id="lbImg" alt="">
+    <button class="slider-arrow slider-arrow--next" id="lbNext" aria-label="Nächstes Bild"></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="data-product.js"></script>
+  <script src="data-designs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
