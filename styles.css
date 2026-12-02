@@ -103,6 +103,9 @@ main { max-width: 1052px; margin: 0 auto; }
 .scroller__more { position: absolute; top: 0; right: 0; bottom: 0; width: 47px; background: linear-gradient(to right, rgba(255,255,255,0), #fff 97%); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
 .scroller__more::before { content: ''; width: 10px; height: 10px; background: var(--navy-70); transform: rotate(-90deg); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; }
 .scroller.at-end .scroller__more { display: none; }
+.scroller__less { position: absolute; top: 0; left: 0; bottom: 0; z-index: 1; width: 47px; background: linear-gradient(to left, rgba(255,255,255,0), #fff 97%); display: flex; align-items: center; padding-left: 6px; }
+.scroller__less::before { content: ''; width: 10px; height: 10px; background: var(--navy-70); transform: rotate(90deg); mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; -webkit-mask: url(assets/figma/icon-chevron.svg) center / contain no-repeat; }
+.scroller.at-start .scroller__less { display: none; }
 
 .card { flex: none; width: 126px; height: 102px; border: 1px solid transparent; border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 8px 4px 12px; font-size: 12px; transition: border-color .15s; }
 .card:hover { border-color: var(--line); }

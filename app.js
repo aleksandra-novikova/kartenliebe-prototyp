@@ -153,15 +153,17 @@
     });
   });
 
-  // Pfeil am Ende der horizontalen Listen
+  // Pfeile links/rechts an den horizontalen Listen
   function updateScroller(inner) {
     const atEnd = inner.scrollLeft + inner.clientWidth >= inner.scrollWidth - 4;
     inner.parentElement.classList.toggle('at-end', atEnd);
+    inner.parentElement.classList.toggle('at-start', inner.scrollLeft <= 4);
   }
   document.querySelectorAll('.scroller').forEach((s) => {
     const inner = s.querySelector('.scroller__inner');
     inner.addEventListener('scroll', () => updateScroller(inner), { passive: true });
     s.querySelector('.scroller__more').addEventListener('click', () => inner.scrollBy({ left: inner.clientWidth * 0.7 }));
+    s.querySelector('.scroller__less').addEventListener('click', () => inner.scrollBy({ left: -inner.clientWidth * 0.7 }));
   });
   window.addEventListener('resize', () => document.querySelectorAll('.scroller__inner').forEach(updateScroller));
 

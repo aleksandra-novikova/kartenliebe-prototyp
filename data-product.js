@@ -6,14 +6,20 @@ window.PRODUCT = {
   name: 'Our Journey',
 
   types: [
-    { id: 'wandkalender', label: 'Wandkalender', img: 'assets/figma/typ-wandkalender.png',
+    { id: 'wandkalender', label: 'Wandkalender', img: 'assets/icons/typ-wandkalender.png',
       formats: ['a4-hoch', 'a4-quer', 'a3-hoch', 'a3-quer', '200-200', '300-300'],
       mountings: ['spirale', 'holzblock', 'lochung'] },
-    { id: 'tischkalender', label: 'Tischkalender', img: 'assets/figma/typ-tischkalender.png',
+    { id: 'tischkalender', label: 'Tischkalender', img: 'assets/icons/typ-tischkalender.png',
       formats: ['a6-hoch', 'a6-quer', 'a5-quer', '265-120'],
       mountings: ['spirale', 'holzfuss', 'ohne'] },
-    { id: 'terminkalender', label: 'Terminkalender', img: 'assets/figma/typ-terminkalender.png',
+    { id: 'terminkalender', label: 'Terminkalender', img: 'assets/icons/typ-terminkalender.png',
       formats: ['a3-hoch', 'a3-quer'],
+      mountings: ['spirale', 'holzblock', 'lochung'] },
+    { id: 'familienplaner', label: 'Familienplaner', img: 'assets/icons/typ-familienplaner.png',
+      formats: ['150-400'],
+      mountings: ['spirale', 'holzblock', 'lochung'] },
+    { id: 'kuechenkalender', label: 'Küchenkalender', img: 'assets/icons/typ-kuechenkalender.png',
+      formats: ['130-300', '150-400'],
       mountings: ['spirale', 'holzblock', 'lochung'] },
   ],
 
@@ -22,6 +28,8 @@ window.PRODUCT = {
     wandkalender:   { 'a4-hoch': 19.95, 'a4-quer': 19.95, 'a3-hoch': 25.95, 'a3-quer': 25.95, '200-200': 16.95, '300-300': 28.95 },
     tischkalender:  { 'a6-hoch': 13.95, 'a6-quer': 13.95, 'a5-quer': 15.95, '265-120': 19.95 },
     terminkalender: { 'a3-hoch': 25.95, 'a3-quer': 25.95 },
+    familienplaner: { '150-400': 19.95 },
+    kuechenkalender: { '130-300': 18.95, '150-400': 19.95 },
   },
 
   // w/h in mm; img nur dort, wo Figma ein Icon liefert
@@ -36,6 +44,8 @@ window.PRODUCT = {
     'a6-quer': { label: 'A6 quer', short: 'A6', w: 148, h: 105 },
     'a5-quer': { label: 'A5 quer', short: 'A5', w: 210, h: 148 },
     '265-120': { label: '26,5 × 12 cm', short: '26,5×12', w: 265, h: 120 },
+    '150-400': { label: '15 × 40 cm', short: '15×40', w: 150, h: 400 },
+    '130-300': { label: '13 × 30 cm', short: '13×30', w: 130, h: 300 },
   },
 
   // Aufpreise Papier laut Kartenliebe-Auswahlliste (Screenshot vom Team)
